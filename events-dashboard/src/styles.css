@@ -1,0 +1,93 @@
+:root {
+  --sidebar-width: 240px;
+  --topnav-height: 56px;
+  --bg: #f8f9fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: var(--bg);
+}
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* top nav */
+.navbar {
+  height: var(--topnav-height);
+}
+
+/* layout */
+.d-flex {
+  display: flex;
+}
+
+/* left sidebar */
+.left-sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  max-width: var(--sidebar-width);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  background: #e8ede6;
+  transform: translateX(0);
+  transition: transform 220ms ease;
+  z-index: 1100;
+}
+
+/* small screens: hide and slide in */
+@media (max-width: 900px) {
+  .left-sidebar {
+    position: fixed;
+    left: 0;
+    top: var(--topnav-height);
+    height: calc(100vh - var(--topnav-height));
+    width: var(--sidebar-width);
+    transform: translateX(-110%);
+    transition: transform 220ms ease;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    z-index: 2100;
+  }
+  .left-sidebar.open {
+    transform: translateX(0) !important;
+  }
+
+  .left-sidebar-backdrop {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--topnav-height);
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 2000;
+  }
+}
+
+/* content area */
+.content {
+  flex-grow: 1;
+  background: var(--bg);
+  min-height: calc(100vh - var(--topnav-height));
+  padding-bottom: 24px;
+}
+
+/* cards */
+.card.h-100 {
+  display: flex;
+  flex-direction: column;
+}
+.card img {
+  display: block;
+}
+
+.card :hover{
+    background-color: rgb(213, 208, 208);
+}
